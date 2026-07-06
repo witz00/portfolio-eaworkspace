@@ -1,93 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Эмиль Ахтямкин — UX/UI Дизайнер</title>
+  <meta charset="UTF-8">
+  <title>eaworkspace</title>
+  <link rel="icon" href="favicon.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
   <script>
-    var t = localStorage.getItem('theme') || 'dark';
-    document.documentElement.setAttribute('data-theme', t);
-    var bg = t === 'light' ? '#F5F5F5' : '#111111';
-    document.documentElement.style.background = bg;
-    document.write('<div id="preloader" style="position:fixed;inset:0;background:' + bg + ';z-index:9999;transition:opacity 0.4s ease;"></div>');
+    if (localStorage.getItem('theme') === 'light') {
+      document.documentElement.classList.add('light-theme');
+    }
   </script>
 </head>
-<body>
-
-  <!-- Mobile nav overlay -->
-  <div class="m-overlay" id="mOverlay">
-    <div class="m-overlay-panel" id="mOverlayPanel"></div>
-  </div>
-
-  <!-- Mobile bottom bar: визитка + бургер -->
-  <div class="m-bottom-bar">
-    <div class="m-bottom-inner">
-      <div class="avatar-wrap">
-        <img src="/assets/avatar.png" alt="Эмиль Ахтямкин" />
-      </div>
-      <div style="flex:1">
-        <span class="profile-name">Эмиль Ахтямкин</span>
-        <span class="profile-title">UX/UI Дизайнер</span>
-      </div>
-      <button class="m-burger" id="mBurger">
-        <span></span><span></span><span></span>
+<body id="home">
+  <div class="nav-bar">
+    <a class="nav-item nav-logo" href="#">eaworkspace</a>
+    <button class="nav-burger" id="nav-burger" aria-label="Меню" aria-expanded="false" type="button">
+      <span></span><span></span>
+    </button>
+    <div class="nav-links">
+      <a class="nav-item touch-link" href="mailto:e.akhtyamkin@gmail.com">ПОЧТА<svg class="nav-link-icon" xmlns="http://www.w3.org/2000/svg" viewBox="-32 -32 1088 1088" width="8" height="8" fill="currentColor"><g transform="translate(0, 960) scale(1, -1)"><path d="M962.406-74.747l-962.406 962.406 51.008 51.008 962.406-962.406zM1024-85.333h-697.744v72.18h625.564v625.564h72.18z"/></g></svg></a>
+      <a class="nav-item touch-link" href="#">РЕЗЮМЕ<svg class="nav-link-icon" xmlns="http://www.w3.org/2000/svg" viewBox="-32 -32 1088 1088" width="8" height="8" fill="currentColor"><g transform="translate(0, 960) scale(1, -1)"><path d="M962.406-74.747l-962.406 962.406 51.008 51.008 962.406-962.406zM1024-85.333h-697.744v72.18h625.564v625.564h72.18z"/></g></svg></a>
+      <a class="nav-item touch-link" href="https://t.me/witz00" target="_blank" rel="noopener">НАПИСАТЬ МНЕ<svg class="nav-link-icon" xmlns="http://www.w3.org/2000/svg" viewBox="-32 -32 1088 1088" width="8" height="8" fill="currentColor"><g transform="translate(0, 960) scale(1, -1)"><path d="M962.406-74.747l-962.406 962.406 51.008 51.008 962.406-962.406zM1024-85.333h-697.744v72.18h625.564v625.564h72.18z"/></g></svg></a>
+      <button class="theme-switch" id="theme-toggle" aria-label="Переключить светлую тему" aria-pressed="false" type="button">
+        <span class="theme-switch-thumb"></span>
       </button>
     </div>
   </div>
-
-  <div class="layout">
-
-    <!-- LEFT SIDEBAR -->
-    <div class="card card-left">
-      <ul class="nav-list" id="navList">
-        <li class="nav-btn active" data-index="0">
-          <div class="dot" style="background: var(--dot-active);"></div>
-          <div class="nav-labels">
-            <span class="nav-primary">Знакомство</span>
-          </div>
-        </li>
-        <li class="nav-btn" data-index="1">
-          <div class="dot" style="background: var(--dot-exp);"></div>
-          <div class="nav-labels">
-            <span class="nav-primary">Опыт</span>
-          </div>
-        </li>
-        <li class="nav-btn" data-index="2">
-          <div class="dot" style="background: var(--dot-proj);"></div>
-          <div class="nav-labels">
-            <span class="nav-primary">Проекты</span>
-          </div>
-        </li>
-        <li class="nav-btn" data-index="3">
-          <div class="dot" style="background: var(--dot-comm);"></div>
-          <div class="nav-labels">
-            <span class="nav-primary">Коммуникация</span>
-          </div>
-        </li>
-        <li class="nav-btn nav-btn--disabled" data-index="4">
-          <div class="dot" style="background: var(--dot-ach);"></div>
-          <div class="nav-labels">
-            <span class="nav-primary">Достижения</span>
-            <span class="nav-secondary">Скоро</span>
-          </div>
-        </li>
-      </ul>
-
-      <button class="theme-toggle" id="themeToggle" aria-label="Сменить тему">
-        <span class="theme-toggle-label" id="themeToggleLabel">Тёмная тема</span>
-        <span class="theme-switch" id="themeSwitch" aria-hidden="true">
-          <span class="theme-switch-thumb"></span>
-        </span>
-      </button>
+  <div class="container">
+    <div class="bottom">
+      <div class="about-text">
+        <span class="nav-item">ЭМИЛЬ АХТЯМКИН</span>
+        <p class="about-description">Продуктовый дизайнер, специализируюсь на проектировании mobile &amp; web-приложений на основе исследований.</p>
+      </div>
     </div>
-
-    <!-- RIGHT CONTENT -->
-    <div class="card card-right">
-      <div id="contentSlot"></div>
+    <div class="project-list" id="projects">
+      <div class="project-item">
+        <a class="project-preview" href="dental-care.html">
+          <video id="preview-dental-care" class="project-preview-video" src="https://mishanaer.com/content/smart-home.mp4" autoplay loop muted playsinline></video>
+        </a>
+        <div class="project-info">
+          <span class="project-title">Dental Care</span>
+          <span class="project-meta">Мобильное приложение, 2024</span>
+        </div>
+      </div>
+      <div class="project-item">
+        <a class="project-preview" href="triptap.html">
+          <img id="preview-triptap" class="project-preview-video" src="triptap-preview.jpg" alt="TripTap preview">
+        </a>
+        <div class="project-info">
+          <span class="project-title">TripTap</span>
+          <span class="project-meta">Мобильное приложение, 2026</span>
+        </div>
+      </div>
     </div>
-
   </div>
-
-  <script type="module" src="/src/main.js"></script>
+  <div class="cursor-ring" id="cursor-ring"></div>
+  <script src="script.js"></script>
 </body>
 </html>
