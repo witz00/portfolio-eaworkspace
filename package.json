@@ -1,0 +1,21 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "dev": "node tools/start-dev.js && vite build --watch",
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.8"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

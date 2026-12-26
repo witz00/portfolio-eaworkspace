@@ -1,0 +1,9 @@
+.intro-title {
+  margin: 0;
+  font:
+    400 clamp(30px, 7vw, 64px)/0.9 'Golos Text',
+    sans-serif;
+  letter-spacing: -0.05em;
+  color: #fafafa;
+  text-wrap: balance;
+}

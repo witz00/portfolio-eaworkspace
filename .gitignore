@@ -1,1 +1,5 @@
+node_modules/
+.playwright-mcp/
+assets/js/header.js
+assets/js/header.css
 .worktrees/

@@ -1,0 +1,300 @@
+.exp-list {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exp-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 16px;
+  padding: 0 0 32px 32px;
+}
+
+.exp-item:last-child {
+  padding-bottom: 0;
+}
+.exp-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--muted-soft);
+}
+.exp-item::after {
+  content: '';
+  position: absolute;
+  top: 13px;
+  bottom: 4px;
+  left: 4px;
+  width: 1px;
+  background: var(--curtain);
+}
+.exp-item:last-child::after {
+  display: none;
+}
+.exp-logo {
+  width: 40px;
+  height: 40px;
+  box-sizing: border-box;
+  padding: 3px;
+  border-radius: 10px;
+  background: #ffffff;
+  object-fit: contain;
+}
+div.exp-logo {
+  background: var(--curtain);
+}
+
+.exp-body {
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.exp-role {
+  margin: 0 0 2px;
+  font-family: var(--font-family);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 140%;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.exp-meta {
+  margin: 0 0 12px;
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 140%;
+  color: var(--muted-soft);
+}
+.exp-points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 150%;
+  color: var(--text-body);
+}
+
+.exp-points li {
+  padding-left: 16px;
+  text-indent: -16px;
+}
+.exp-points li + li {
+  margin-top: 4px;
+}
+
+.exp-points li::before {
+  content: '— ';
+  color: var(--muted-soft);
+}
+
+@media (max-width: 768px) {
+  .exp-item {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 12px;
+    padding-left: 24px;
+    padding-bottom: 28px;
+  }
+
+  .exp-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+
+  .exp-role {
+    font-size: 16px;
+  }
+
+  .exp-meta,
+  .exp-points {
+    font-size: 14px;
+  }
+}
+#home.reference-home #experience {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 2fr;
+  align-items: start;
+  gap: 32px;
+  padding: 0 var(--ref-gutter);
+  background: transparent;
+}
+#home.reference-home #experience {
+  padding-bottom: 80px;
+}
+.reference-home #experience .exp-item {
+  padding: 0 0 0 24px;
+  gap: 24px;
+}
+.reference-home #experience .exp-list {
+  --entry-gap: 60px;
+}
+.reference-home #experience .exp-item::before {
+  top: 12px;
+  z-index: 1;
+  background: white;
+  box-shadow: inset 0 0 0 1px #999;
+}
+.reference-home #experience .exp-item[aria-current='step']::before {
+  background: #242424;
+  box-shadow:
+    0 0 0 3px white,
+    0 0 0 4px #999;
+}
+.reference-home #experience .exp-item::after {
+  top: 16.5px;
+  bottom: calc(-16.5px - var(--entry-gap));
+  background: linear-gradient(to top, #242424 var(--progress, 100%), #ccc var(--progress, 100%));
+}
+.reference-home #experience .exp-role {
+  font-size: 22px;
+  line-height: 1;
+  color: var(--edition-ink);
+}
+.reference-home #experience .exp-meta {
+  font-size: 14px;
+  color: var(--edition-muted);
+}
+.reference-home #experience .exp-points {
+  font-size: 16px;
+  line-height: 1;
+  color: var(--edition-muted);
+}
+@media (max-width: 768px) {
+  #home.reference-home #experience {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .reference-home #experience .exp-role {
+    font-size: 20px;
+  }
+  .reference-home #experience .exp-points {
+    font-size: 15px;
+  }
+}
+.reference-home #experience .exp-points {
+  font-size: var(--type-body);
+  line-height: 1;
+  letter-spacing: 0;
+}
+.reference-home #experience .exp-role {
+  font-size: var(--type-heading);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+.reference-home #experience .exp-meta {
+  font-size: var(--type-caption);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.reference-home #experience .exp-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-detail);
+  padding-top: 0;
+}
+.reference-home #experience .exp-role,
+.reference-home #experience .exp-meta,
+.reference-home #experience .exp-points {
+  margin: 0;
+}
+.reference-home #experience .exp-points {
+  display: grid;
+  gap: var(--space-unit);
+}
+.reference-home #experience .exp-points li + li {
+  margin-top: 0;
+}
+.reference-home #experience .exp-item + .exp-item {
+  margin-top: var(--entry-gap);
+}
+.reference-home #experience .exp-points,
+.reference-home #experience .exp-meta {
+  font-size: var(--type-body);
+  line-height: 1;
+}
+.reference-home #experience .exp-meta {
+  font-size: var(--type-caption);
+}
+.reference-home #experience .exp-role {
+  font-size: 24px;
+  line-height: 1;
+}
+@media (min-width: 769px) {
+  #home.reference-home #experience {
+    grid-template-columns: minmax(0, 22fr) minmax(0, 78fr);
+    column-gap: 0;
+  }
+  #home.reference-home #experience > .section-heading {
+    padding-right: 32px;
+  }
+}
+@media (max-width: 1000px) and (min-width: 769px) {
+  #home.reference-home #experience {
+    grid-template-columns: minmax(0, 12fr) minmax(0, 88fr);
+  }
+}
+
+#home.reference-home #experience .exp-role {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-snug);
+}
+
+#home.reference-home #experience .exp-points {
+  font-size: 19px;
+  line-height: var(--lh-text);
+}
+#home.reference-home #experience .exp-item :is(.exp-meta, .exp-points li) {
+  font-weight: 500;
+}
+#home.reference-home #experience .exp-meta {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-text);
+}
+
+#home.reference-home #experience .exp-points {
+  max-width: 70ch;
+}
+@media (max-width: 768px) {
+  #home.reference-home #experience {
+    padding-inline: var(--ref-gutter);
+  }
+
+  #home.reference-home #experience > .section-heading {
+    margin-bottom: 24px;
+  }
+  #home.reference-home #experience .exp-item {
+    min-width: 0;
+  }
+  #home.reference-home #experience .exp-body {
+    min-width: 0;
+    gap: 12px;
+  }
+}
+#home.reference-home .container > :is(#skills, #experience) {
+  margin-block-start: 80px;
+  padding-inline-start: 0;
+}
+#home.reference-home #experience .exp-item {
+  padding: 0;
+}
+#home.reference-home #experience .exp-item::before,
+#home.reference-home #experience .exp-item::after {
+  content: none;
+}
+#home.reference-home #experience {
+  padding-bottom: 96px;
+}

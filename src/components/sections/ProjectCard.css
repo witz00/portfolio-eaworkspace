@@ -1,0 +1,35 @@
+.project-card {
+  container-type: inline-size;
+  min-width: 0;
+  scroll-margin-top: 120px;
+}
+.project-image,
+.project-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: clamp(18px, 5cqi, 28px);
+}
+.project-info {
+  margin-top: 20px;
+}
+.project-info h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.project-info a {
+  color: var(--edition-ink);
+  text-decoration: none;
+}
+.project-card a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+@media (max-width: 800px) {
+  .project-card {
+    scroll-margin-top: 164px;
+  }
+}

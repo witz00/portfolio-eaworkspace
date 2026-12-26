@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="reference-home theme-dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FAFBF8" id="theme-color-meta">
+  <meta name="theme-color" content="#121212" id="theme-color-meta">
   <title>Эмиль Ахтямкин — продуктовый дизайнер</title>
   <meta name="description" content="Портфолио продуктового дизайнера: два кейса, доведённых от исследования и разбора конкурентов до прототипов и дизайн-системы. Ульяновск, открыт к предложениям.">
   <link rel="canonical" href="https://eakh.vercel.app/">
@@ -18,150 +18,12 @@
   <meta name="twitter:title" content="Эмиль Ахтямкин — продуктовый дизайнер">
   <meta name="twitter:description" content="Портфолио продуктового дизайнера: два кейса, доведённых от исследования и разбора конкурентов до прототипов и дизайн-системы. Ульяновск, открыт к предложениям.">
   <meta name="twitter:image" content="https://eakh.vercel.app/images/dentalcare-preview.webp">
-  <link rel="icon" href="favicon.webp" type="image/webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script>
-    if (localStorage.getItem('theme') === 'dark') {
-      document.documentElement.classList.add('theme-dark');
-      document.getElementById('theme-color-meta').setAttribute('content', '#0F0F0F');
-    }  </script>
+  <link rel="icon" href="/favicon.webp" type="image/webp">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/assets/js/header.css">
+  <script type="module" src="/assets/js/header.js"></script>
 </head>
-<body id="home">
-  <div class="nav-bar">
-    <a class="nav-item nav-logo" href="#">eakh</a>
-      <div class="nav-actions">
-        <button class="theme-switch" id="theme-toggle" role="switch" aria-label="Тёмная тема" aria-checked="false" type="button">
-        <span class="theme-switch-knob" aria-hidden="true"></span>
-      </button>
-        <button class="nav-burger" id="nav-burger" aria-label="Меню" aria-expanded="false" aria-controls="nav-links" type="button">
-          <span></span><span></span>
-        </button>
-      </div>
-      <nav class="nav-links" id="nav-links">
-        <div class="nav-links-center">
-          <a class="nav-item touch-link" href="#projects">Кейсы</a>
-          <a class="nav-item touch-link" href="#about">Обо мне</a>
-          <a class="nav-item touch-link" href="#skills">Навыки</a>
-          <a class="nav-item touch-link" href="https://drive.google.com/file/d/1CMZQ_u5sPO5xod8xt8lw0VNC90fhfG8S/view?usp=sharing" target="_blank" rel="noopener">Резюме</a>
-        </div>
-      </nav>
-    </div>  <div class="container">
-    <section class="page-section page-section--hero" id="hero">
-      <div class="about-text">
-        <h1 class="about-description">
-          <!-- «на основе исследований.» склеено неразрывными пробелами: фраза
-               всегда стоит целиком в последней строке. Стрелка к кнопке идёт
-               от «продукты», если слово тоже в последней строке (планшет,
-               десктоп), иначе от «на основе» — так она не перечёркивает текст. -->
-          <span class="ghost-text" aria-hidden="true">Привет, я Эмиль, продуктовый дизайнер. Создаю продукты на&nbsp;основе&nbsp;исследований.</span>
-          <span class="hero-layer"><span class="hero-typed">Привет, я Эмиль, продуктовый дизайнер. Создаю <span class="hero-anchor-wide">продукты</span> <span class="hero-anchor">на&nbsp;основе</span>&nbsp;исследований.</span></span>
-        </h1>
-      </div>
-      <p class="hero-status">
-        <span class="hero-status-dot" aria-hidden="true"></span>
-        <span>Открыт к предложениям</span>
-      </p>
-      <div class="hero-cta-wrap">
-        <a class="hero-cta" href="https://t.me/witz00" target="_blank" rel="noopener">
-          написать мне
-        </a>
-      </div>
-      <!-- Стрелка «от руки» от слов «на основе» к кнопке. Кривую рисует
-           script.js по реальному положению слов и кнопки: при переносах
-           строк на разных экранах форма дуги своя. -->
-      <svg class="hero-scribble" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path class="hero-scribble-line" pathLength="1"/>
-        <path class="hero-scribble-head" pathLength="1"/>
-      </svg>
-    </section>
-    <section class="page-section" id="projects">
-      <h2 class="section-heading">Кейсы</h2>
-      <div class="proj-grid">
-        <a class="proj-item" href="dental-care.html">
-          <span class="proj-card proj-card--dentacare"></span>
-          <span class="proj-info">
-            <span class="proj-title">DentaCare — приложение стоматологической клиники</span>
-            <span class="proj-desc">Разобрал конкурентов, собрал персоны и сократил путь до записи.</span>
-            <span class="proj-tags">
-              <span class="proj-tag proj-tag--blue">Mobile</span>
-              <span class="proj-tag proj-tag--green">Запись к врачу</span>
-              <span class="proj-tag proj-tag--amber">Исследование</span>
-            </span>
-          </span>
-        </a>
-        <a class="proj-item" href="triptap.html">
-          <span class="proj-card proj-card--triptap"></span>
-          <span class="proj-info">
-            <span class="proj-title">TripTap — приложение для покупки авиабилетов</span>
-            <span class="proj-desc">Выстроил информационную архитектуру и собрал дизайн-систему.</span>
-            <span class="proj-tags">
-              <span class="proj-tag proj-tag--blue">Mobile</span>
-              <span class="proj-tag proj-tag--lilac">Поиск билетов</span>
-              <span class="proj-tag proj-tag--rose">Дизайн-система</span>
-            </span>
-          </span>
-        </a>
-      </div>
-    </section>
-    <section class="page-section" id="about">
-      <h2 class="section-heading">Обо мне</h2>
-      <div class="section-body">
-        <p class="section-text">Привет, я Эмиль, продуктовый дизайнер из Ульяновска. Сейчас ищу первую работу и хочу попасть в команду, где смогу работать над реальным продуктом и видеть, как мои решения влияют на пользователей и бизнес. В свободное время собираю кубик Рубика за 30 секунд и иногда занимаюсь вайбкодингом. Например, это портфолио я собрал сам в Claude Code.</p>
-      </div>
-    </section>
-    <section class="page-section" id="skills">
-      <h2 class="section-heading">Навыки</h2>
-      <ul class="skill-tags">
-        <li class="skill-tag">User Flow</li>
-        <li class="skill-tag">Прототипирование</li>
-        <li class="skill-tag">Анализ паттернов</li>
-        <li class="skill-tag">Визуальная иерархия</li>
-        <li class="skill-tag">Mobile &amp; Web</li>
-        <li class="skill-tag">Компоненты</li>
-        <li class="skill-tag">Дизайн-системы</li>
-        <li class="skill-tag">Figma</li>
-        <li class="skill-tag">Claude Code</li>
-        <li class="skill-tag">AI-инструменты</li>
-        <li class="skill-tag">Внимателен к деталям</li>
-      </ul>
-    </section>
-    <section class="page-section" id="experience">
-      <h2 class="section-heading">Опыт</h2>
-      <ol class="exp-list">
-        <li class="exp-item">
-          <img class="exp-logo" src="images/uprock.webp" alt="UPROCK School" width="40" height="40">
-          <div class="exp-body">
-            <h3 class="exp-role">UPROCK School. С 0 до Middle+</h3>
-            <p class="exp-meta">март 2025 — май 2026 · 1 г 3 м</p>
-            <ul class="exp-points">
-              <li>Провёл конкурентный анализ и глубинные интервью с ЦА</li>
-              <li>Разработал интерактивный Lo-Fi прототип</li>
-              <li>Определился с концепцией и спроектировал дизайн приложения</li>
-              <li>Разработал дизайн-систему, обеспечив единство стиля</li>
-              <li>Подготовил прототип с переходами между экранами</li>
-            </ul>
-          </div>
-        </li>
-        <li class="exp-item">
-          <img class="exp-logo" src="images/studykvo.webp" alt="Study Kvo" width="40" height="40">
-          <div class="exp-body">
-            <h3 class="exp-role">Study Kvo · Дизайнер интерфейсов</h3>
-            <p class="exp-meta">апрель — июль 2024 · 4 мес</p>
-            <ul class="exp-points">
-              <li>Спроектировал информационную архитектуру и сократил число шагов до целевого действия</li>
-              <li>Создал портреты двух прото-персон и адаптировал интерфейс под их потребности</li>
-              <li>Подготовил компоненты для дизайн-системы</li>
-              <li>Определился с концепцией и спроектировал MVE приложения</li>
-              <li>Внедрил систему цветовых токенов для тёмной темы</li>
-            </ul>
-          </div>
-        </li>
-      </ol>
-    </section>
-  </div>
-  <script src="script.js"></script>
+<body id="home" class="reference-home">
+  <div id="root"></div>
 </body>
 </html>

@@ -1,0 +1,214 @@
+:root {
+  --font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+html {
+  scrollbar-gutter: stable both-edges;
+  scroll-behavior: smooth;
+  background: var(--bg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted-soft) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--muted-soft);
+  border-radius: 0;
+  border: 3px solid var(--bg);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--muted);
+}
+
+:root {
+  --bg: #e4edfa;
+  --text: #242424;
+  --text-rgb: 36, 36, 36;
+  --text-body: #505050;
+  --muted: #585858;
+  --muted-soft: #646464;
+  --accent: #5a5a5a;
+  --curtain: #e7e7e7;
+  --block-gap: 96px;
+  --case-bg: var(--bg);
+  --case-card: #fafafa;
+  --tag-blue-fg: #1d4f8f;
+}
+html.theme-dark {
+  --bg: #0f0f0f;
+  --text: #f2f2f2;
+  --text-rgb: 242, 242, 242;
+  --text-body: #9a9a9a;
+  --muted: #a3a3a3;
+  --muted-soft: #7d7d7d;
+  --accent: #34c759;
+  --curtain: #1c1c1c;
+  --case-bg: #0f0f0f;
+  --case-card: #1c1c1c;
+  --tag-blue-fg: #bbd6ff;
+}
+
+*,
+*::before,
+*::after {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-family);
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+html body {
+  font-weight: 400;
+}
+.container {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding-top: 80px;
+  padding-bottom: 160px;
+}
+
+#home .container {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.section-heading {
+  width: 100%;
+  margin: 0 0 32px;
+  font-family: var(--font-family);
+  font-size: clamp(26px, 3.2vw, 41px);
+  font-weight: 500;
+  line-height: 108%;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+@media (max-width: 768px) {
+  :root {
+    --block-gap: 64px;
+  }
+
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+html.theme-dark {
+  color-scheme: dark;
+  --bg: #121212;
+  --tiesen-foreground: #fafafa;
+  --text: #ffffff;
+  --text-rgb: 255, 255, 255;
+  --text-body: #c6c6c6;
+  --muted: #b5b5b5;
+  --muted-soft: #ababab;
+  --case-bg: transparent;
+  --case-card: #1d1d1d;
+  --curtain: #343434;
+  --tag-blue-fg: #b5b2ad;
+}
+body {
+  min-height: 100vh;
+  background: #121212;
+  background-attachment: fixed;
+}
+.container {
+  background: transparent;
+}
+html {
+  min-height: 100%;
+  background: #121212;
+  background-attachment: fixed;
+}
+body {
+  background: transparent;
+  display: flow-root;
+}
+html:not(.theme-dark) {
+  background: var(--bg);
+  color-scheme: light;
+}
+html:not(.theme-dark) body {
+  background: var(--bg);
+}
+:root {
+  --fs-title: 36px;
+  --fs-lead: 22px;
+  --fs-body: 17px;
+  --fs-caption: 15px;
+  --lh-tight: 1.1;
+  --lh-snug: 1.35;
+  --lh-text: 1.55;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+@media (min-width: 768px) {
+  :root {
+    --fs-title: 48px;
+    --fs-lead: 24px;
+    --fs-body: 19px;
+    --fs-caption: 16px;
+  }
+}
+@media (min-width: 1200px) {
+  :root {
+    --fs-title: 64px;
+    --fs-lead: 28px;
+    --fs-body: 22px;
+    --fs-caption: 18px;
+  }
+}
+html:not(.theme-dark) {
+  --bg: #fff;
+}
+:root {
+  --tiesen-background: oklch(0.985 0 0);
+  --tiesen-foreground: oklch(0.205 0 0);
+  --tiesen-card: oklch(1 0 0);
+  --tiesen-muted: oklch(0.97 0 0);
+  --tiesen-muted-foreground: oklch(0.44 0 0);
+  --tiesen-ring: oklch(0.46 0.22 266);
+  --font-family: Geist, 'Golos Text', sans-serif;
+}
+html:not(.theme-dark) {
+  --bg: var(--tiesen-background);
+  --text: var(--tiesen-foreground);
+  --text-body: var(--tiesen-muted-foreground);
+  --muted: var(--tiesen-muted-foreground);
+  --muted-soft: var(--tiesen-muted-foreground);
+  --accent: var(--tiesen-ring);
+  --curtain: var(--tiesen-muted);
+  --case-card: var(--tiesen-card);
+}
+html:not(.theme-dark) :focus-visible {
+  outline-color: var(--tiesen-ring);
+}
